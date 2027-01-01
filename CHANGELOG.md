@@ -4,6 +4,26 @@ All notable changes, fixes, redesigns, and architectural milestones in **PortalT
 
 ---
 
+## v5.2.0: Clearer Accounts, Update Notice & Privacy
+
+### Added
+- **Automatic account colors:** accounts on the same site no longer look alike. The oldest keeps the default icon and each new one gets its own color. Colors you pick yourself are never changed.
+- **Optional update notice:** PortalTab can check GitHub for the latest version once a day and show a small `Update available` button. Off by default; turn it on in **Settings -> General**.
+- **Where your data is kept:** a new row in **Settings -> Privacy**, with a button that opens the folder.
+- **Open source credits:** open source components are listed in **Settings -> About** and in `THIRD-PARTY-NOTICES.md`.
+
+### Changed
+- **Add account** starts with a site, a name, and an address. Icon, colors, and note are under `Customize`. A second account on a site is named for you, such as `WhatsApp 2`.
+- **Privacy** has a clearer PIN row. The PIN field only shows when you set or change it.
+- **Readability and hit targets:** text is never smaller than 12 px (except numbers in badges at 11 px), and small buttons are easier to click.
+- **Website and README** updated with direct download first, plain privacy details, and fresh screenshots.
+
+### Fixed
+- **Remove PIN prompt:** clicking **Remove** now opens a prompt asking for your current PIN, with inline error feedback if it does not match.
+- **Permissions popover icon:** the small yellow active portal badge on account icons is no longer clipped.
+
+---
+
 ## v5.1.6: Quiet Update Check & Stability Fixes
 
 ### Added

@@ -2,16 +2,16 @@
 
 <img src="docs/assets/banner-alive-1500x500.webp" alt="PortalTab" width="100%" />
 
-<h3>Run all your accounts side by side in one lightweight, optimized Windows app.</h3>
+<h3>Stay signed in to all your accounts, side by side, in one light Windows app.</h3>
 
-<p>Free for Windows 10 &amp; 11. Asleep accounts drop to 0 MB.</p>
+<p>Free for Windows 10 and 11. Sleeping accounts use 0 MB.</p>
 
 <p>
-  <a href="https://itsalielo.github.io/PortalTab/"><b>Website</b></a> &nbsp;·&nbsp;
-  <a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/itsalielo/PortalTab/releases/latest/download/PortalTab.exe"><b>Download</b></a> &nbsp;·&nbsp;
   <a href="#what-it-does"><b>What it does</b></a> &nbsp;·&nbsp;
-  <a href="CHANGELOG.md"><b>Changelog</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/itsalielo/PortalTab/issues"><b>Issues</b></a>
+  <a href="https://itsalielo.github.io/PortalTab/"><b>Website</b></a> &nbsp;·&nbsp;
+  <a href="#where-your-data-is-kept"><b>Your data</b></a> &nbsp;·&nbsp;
+  <a href="CHANGELOG.md"><b>Changelog</b></a>
 </p>
 
 </div>
@@ -19,25 +19,21 @@
 <br />
 
 <p align="center">
-  <img src="docs/assets/app-preview.png" alt="PortalTab desktop app showing workspaces, awake and sleeping accounts, and the top-bar memory strip" width="100%" />
+  <img src="docs/assets/app-preview.png" alt="PortalTab with three Gmail accounts, two Instagrams and two Discords in the sidebar. Two of the Gmail accounts are open side by side." width="100%" />
 </p>
+<p align="center"><sub>The PortalTab interface, shown with sample accounts and sample mail.</sub></p>
 
 ---
 
 ## What it does
 
-PortalTab is built for anyone juggling multiple accounts: several Discord accounts, brand X and Instagram feeds, work Gmail, GitHub, AI tools, and whatever else you use every day. Every account stays signed in inside its own isolated space, so you never log out and log back in again, unless the login token expires on its own.
+PortalTab is for anyone with several accounts on the same sites: two Gmails, three Instagrams, work and personal Discord. Each account keeps its own sign-in, so you never log out to switch.
 
-When you switch away, PortalTab puts inactive accounts to sleep so they drop to **0 MB** instead of sitting open in the background chewing through memory. You choose how many stay awake at once (1 to 6), and the top bar shows live memory usage at a glance: lit green while awake, warm amber when paused, dark when asleep.
-
-Next to your accounts sits a quiet top bar with tools that actually stay out of the way:
-
-- **Voice:** 1-click dictation straight into any chat box, running locally offline (or with your own API key).
-- **Shelf:** stash files, links, or text and drag them straight into any open account.
-- **Clipboard:** quick history of recent copies (long text can auto-convert into ready-to-drop files).
-- **Folders:** one-click shortcuts to the folders you live in.
-- **Notes:** universal scratchpad in the top bar, plus private per-account notes right in the sidebar.
-- **Built for daily power use:** colored workspaces, compact docked rail (`Ctrl+B`), side-by-side Split View (`Ctrl+\`), 56 icons with Smart Fill, per-account mute/zoom/proxy/CSS, native site permissions, Windows notifications, and an optional PIN lock (`Ctrl+Shift+L`).
+- **Tell accounts apart.** Each new account on the same site gets its own color. Group them in colored workspaces, or open two side by side with `Ctrl+\`.
+- **Use little memory.** Accounts you leave pause after 3 minutes and close completely after 15, down to **0 MB**. They stay signed in. You choose how many stay awake, from 1 to 6.
+- **Keep your tools close.** One bar above every account holds Voice, Shelf, Clipboard, Folders and Notes.
+- **Set each account up.** Mute, zoom, proxy, custom CSS, site permissions and notifications are per account.
+- **Lock it.** `Ctrl+Shift+L` locks the window with your PIN.
 
 <br />
 
@@ -56,43 +52,59 @@ Next to your accounts sits a quiet top bar with tools that actually stay out of 
 
 ## Install
 
-Requires **Windows 10 or 11** (64-bit). Nothing extra to install, because WebView2 is already built into Windows.
+For **Windows 10 and 11**, 64-bit. There is no installer: the download is the app.
 
-### Option 1: Quick install via Command Prompt *(recommended)*
+1. Download [**PortalTab.exe**](https://github.com/itsalielo/PortalTab/releases/latest/download/PortalTab.exe).
+2. Put it in a folder of its own, such as Documents. It keeps its data beside it.
+3. Open it and press **+** to add your first account.
 
-Open **Command Prompt** (`Win`, type `cmd`, press Enter) and paste this single line. It downloads PortalTab into your user folder and opens it right away:
+PortalTab needs Microsoft's WebView2. Windows 11 already has it, and so do most Windows 10 PCs. If yours does not, [get it free from Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/).
+
+<details>
+<summary><b>Install from Command Prompt instead</b></summary>
+
+This line downloads the same file into your user folder and opens it:
 
 ```cmd
 mkdir "%LOCALAPPDATA%\PortalTab" 2>nul && curl -fSL https://github.com/itsalielo/PortalTab/releases/latest/download/PortalTab.exe -o "%LOCALAPPDATA%\PortalTab\PortalTab.exe" && start "" "%LOCALAPPDATA%\PortalTab\PortalTab.exe"
 ```
 
-### Option 2: Direct download
-
-Grab **`PortalTab.exe`** from the [**Releases**](https://github.com/itsalielo/PortalTab/releases/latest) page, put it in any folder you like, and double-click to launch.
+</details>
 
 > [!NOTE]
-> **Windows Defender SmartScreen popup ("Windows protected your PC")**
+> **If Windows shows "Windows protected your PC"**
 >
-> PortalTab is a free indie app without a paid Windows code-signing certificate yet, so Windows may show a blue protection warning the first time you open it. If you see it, click **More info → Run anyway** (or install via Command Prompt above).
->
-> You can inspect the [**VirusTotal scan report for `v5.1.6`**](https://www.virustotal.com/gui/file/acf613eaa1cf0ba1195e7ec5d3927b823cf0f3437c715ca5bfaa0da8431b6c51) (any Microsoft / Windows Defender flag there is a common machine-learning false positive simply because the app does not have a paid Windows code signature) or verify the binary locally using `SHA256SUMS.txt` included in every release.
+> PortalTab is not code-signed yet, so Windows does not recognize it. Check that you downloaded it from this page, then choose **More info** and **Run anyway**. To check the file first, compare it with `SHA256SUMS.txt` in the [release](https://github.com/itsalielo/PortalTab/releases/latest) or read its [VirusTotal report for v5.2.0](https://www.virustotal.com/gui/file/02f0111263c7eb33a05980273ef55843d1dca9a59092ac1a0eb07f5643fa65e5).
 
-### Opening & updating
-
-- PortalTab is **fully portable**: your accounts, sessions, notes, Shelf, and settings live in a `PortalTab-data` folder right next to `PortalTab.exe`.
-- Pin `PortalTab.exe` to your **taskbar** or **Start Menu** for one-click access.
-- To **update**, close PortalTab and either re-run the install command or replace `PortalTab.exe` with the newest release. Your `PortalTab-data` folder is never touched.
+**To update,** close PortalTab and replace `PortalTab.exe`. Your `PortalTab-data` folder is not touched.
 
 ---
 
-## Links
+## Where your data is kept
 
-- [**Website & Docs**](https://itsalielo.github.io/PortalTab/): landing page, documentation, and quick download.
-- [**Latest Release**](https://github.com/itsalielo/PortalTab/releases/latest): download `PortalTab.exe` and `SHA256SUMS.txt`.
-- [**Full Changelog**](CHANGELOG.md): detailed notes for every release from `v1.0` through `v5.1.6`.
-- [**Report a Bug / Request a Feature**](https://github.com/itsalielo/PortalTab/issues/new/choose): found an issue or have an idea? Open an issue here.
-- [**License**](LICENSE): freeware terms (free to use, closed-source).
+PortalTab has no account, no server and no analytics. Everything it saves is in `PortalTab-data`, next to the app.
+
+| | |
+|---|---|
+| **Logins** | You sign in on the real website, inside Microsoft's WebView2. Each account has a separate profile with its own cookies. PortalTab never asks for your passwords. |
+| **PIN** | Saved as a salted hash, not as the number itself. It locks the window and hides notification previews. It does not encrypt the folder. |
+| **Voice API key** | Only needed for cloud dictation. Saved as plain text in `PortalTab-data` and sent only to the voice service you enter. Offline dictation needs no key and keeps your voice on the PC. |
+| **Backups** | Hold your settings, notes and any API key. You choose whether to include your sign-ins. Keep the file as private as your passwords. |
+| **What goes online** | The sites you open, cloud dictation if you turn it on, voice models when you agree to download one, and an optional daily check to GitHub for the latest version (off by default). |
 
 ---
 
-<p align="center"><sub>Designed by <a href="https://alielo.com"><b>Ali El Otmani</b></a>, built with Opus and Neon · Freeware (All Rights Reserved)</sub></p>
+## More
+
+- [**Website**](https://itsalielo.github.io/PortalTab/): landing page, guide, and quick download.
+- [**Changelog**](CHANGELOG.md): every release since v1.0.
+- [**Report a bug**](https://github.com/itsalielo/PortalTab/issues/new/choose): found an issue or have an idea?
+- [**License**](LICENSE): free to use for Windows.
+
+## Open source inside
+
+Voice runs on [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and [ONNX Runtime](https://github.com/microsoft/onnxruntime), with NVIDIA's [Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) and Moonshine AI's [Moonshine](https://github.com/moonshine-ai/moonshine) models. Thank you to everyone who made them. All credits and licenses are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+---
+
+<p align="center"><sub>Designed by <a href="https://alielo.com"><b>Ali El Otmani</b></a>, built with Opus and Neon</sub></p>
