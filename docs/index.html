@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PortalTab | All your accounts. None of the bloat.</title>
+<meta name="description" content="A free, lightweight multi-account desktop browser for Windows 10 & 11. Made by a designer for frictionless daily use. Contact Ali El Otmani for feature requests.">
+<meta property="og:title" content="PortalTab | All your accounts. None of the bloat.">
+<meta property="og:description" content="A free, lightweight multi-account desktop browser for Windows 10 & 11. Made by a designer for frictionless daily use.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://itsalielo.github.io/PortalTab/">
+<meta property="og:image" content="https://itsalielo.github.io/PortalTab/assets/banner-1500x500.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico?v=516" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/portaltab-32.png?v=516">
+<link rel="apple-touch-icon" href="assets/portaltab-128.png?v=516">
+<style>
+@font-face{font-family:"Funnel Display";font-weight:300 800;font-display:swap;src:url("assets/funnel-display-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Funnel Sans";font-weight:300 800;font-display:swap;src:url("assets/funnel-sans-latin-wght-normal.woff2") format("woff2")}
+:root{
+  --ink:#0F0E0F;
+  --frame:#191819;
+  --pop:#232123;
+  --field:#2B282A;
+  --raised:#363234;
+  --hover:#413C3E;
+  --active:#4E484A;
+  --cream:#FFF8EE;
+  --paper:#F8F4EC;
+  --paper-2:#EFE9DE;
+  --on-paper:#17151A;
+  --soft:#5E5863;
+  --muted:#CDC6C8;
+  --dim:#A29B9D;
+  --lit:linear-gradient(20deg,#BFE650 0%,#FFA92B 55%,#FFDB8A 100%);
+  --font:"Funnel Sans","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  --disp:"Funnel Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  --g:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{background:var(--paper);color:var(--on-paper);font:17px/1.55 var(--font);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1240px;margin:auto;padding-inline:var(--g)}
+.lock{display:inline-flex;align-items:flex-end;gap:.34em;line-height:1}
+.lock svg.mk{height:.88375em;width:.88375em;flex:none}
+.lock svg.wm{height:.7em;width:auto;display:block;overflow:visible}
+
+nav{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--cream)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:60px}
+nav .lock{font-size:20px;color:var(--cream)}
+nav .links{display:flex;gap:22px;margin-left:auto;align-items:center;font-size:14.5px;color:var(--muted)}
+nav .links a:not(.dlBtn):hover{color:#fff}
+.dlBtn{
+  display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 15px;border-radius:9px;
+  background:var(--cream);color:var(--ink);font-size:14px;font-weight:600;
+  transition:background .14s ease,transform .14s ease,box-shadow .14s ease,color .14s ease;
+  white-space:nowrap;
+}
+.dlBtn:hover{background:#FFFFFF;color:var(--ink);transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,0,0,.32)}
+.dlBtn:active{transform:translateY(0);background:#EFE9DE;color:var(--ink)}
+.dlBtn:focus-visible{outline:none;box-shadow:0 0 0 2px #0F0E0F,0 0 0 4px #FFF8EE}
+.dlBtn.big{height:46px;padding:0 22px;font-size:15.5px;border-radius:11px}
+.dlBtn.ghost{background:rgba(255,248,238,.12);color:var(--cream);border:1px solid rgba(255,248,238,.16)}
+.dlBtn.ghost:hover{background:rgba(255,248,238,.22);color:#FFFFFF;border-color:rgba(255,248,238,.3);box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.dlBtn.darkBtn{background:var(--ink);color:var(--cream)}
+.dlBtn.darkBtn:hover{background:#2B282A;color:#FFFFFF;box-shadow:0 6px 18px rgba(15,14,15,.22)}
+.dlBtn.darkBtn:active{background:#191819;color:var(--cream)}
+
+.hero{
+  position:relative;
+  background:var(--ink) url("assets/light-night.jpg") center/cover no-repeat;
+  color:var(--cream);
+  padding:88px 0 340px;
+  text-align:center;
+  overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(15,14,15,.18) 0%,rgba(15,14,15,.44) 100%);
+  pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.hero h1{
+  font-family:var(--disp);font-weight:500;
+  font-size:clamp(44px,6vw,74px);line-height:.96;letter-spacing:-.045em;
+  max-width:20ch;
+}
+.hero p.sub{margin-top:32px;font-size:clamp(17px,1.4vw,18.5px);color:#E9E2E4;max-width:52ch;line-height:1.5}
+.heroCtas{display:flex;gap:12px;flex-wrap:wrap;margin-top:38px;justify-content:center}
+.heroMeta{font-size:13px;color:rgba(255,248,238,.74);margin-top:24px;letter-spacing:.005em}
+
+.bleedSec{background:var(--paper);padding:1px 0 clamp(52px,6vw,84px);position:relative;z-index:2}
+.bleedFrame{
+  max-width:1100px;margin:-285px auto 0;
+  padding:0;border-radius:14px;overflow:hidden;
+  background:#0F0E0F;
+  border:1px solid rgba(255,248,238,.14);
+  box-shadow:0 36px 88px rgba(0,0,0,.48),0 10px 28px rgba(15,14,15,.16);
+}
+.bleedFrame img{width:100%;height:auto;border-radius:0;display:block}
+
+.sec{padding-block:clamp(68px,9vw,124px)}
+.dark{background:var(--ink);color:var(--cream)}
+.sec h2{font-family:var(--disp);font-weight:500;font-size:clamp(34px,5vw,60px);letter-spacing:-.035em;line-height:1.02;max-width:16ch}
+.sec .lead{font-size:18px;color:var(--soft);max-width:58ch;margin-top:16px}
+.dark .lead{color:var(--muted)}
+
+.fGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.fCard{background:#fff;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.dark .fCard{background:var(--frame)}
+.fPip{width:16px;height:20px;border-radius:8px 8px 3px 3px;background:var(--lit);margin-bottom:4px}
+.fPip.dim{background:var(--raised)}
+.fCard h3{font-family:var(--disp);font-size:22px;font-weight:550;letter-spacing:-.02em}
+.fCard p{font-size:15px;color:var(--soft);line-height:1.5}
+.dark .fCard p{color:var(--muted)}
+.whyDaily{
+  margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,248,238,.1);
+  font-size:15.5px;color:var(--dim);max-width:68ch;line-height:1.6;
+}
+.whyDaily strong{color:var(--cream);font-weight:600}
+
+.docGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+.docCard{background:#fff;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.docCard h3{font-family:var(--disp);font-size:21px;font-weight:550;letter-spacing:-.02em}
+.docCard p{font-size:15px;color:var(--soft);line-height:1.55}
+.docCard ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--on-paper);line-height:1.5}
+.docCard li{padding-left:16px;position:relative}
+.docCard li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:8px;border-radius:3px 3px 1px 1px;background:var(--on-paper);opacity:.35}
+.docCard code,.instCard code,.smartNote code{
+  font:13px/1.35 Consolas,"Cascadia Mono",ui-monospace,monospace;
+  background:var(--paper-2);color:var(--on-paper);padding:2px 6px;border-radius:5px;
+}
+.dark .instCard code,.dark .smartNote code{background:var(--raised);color:var(--cream)}
+.keyTable{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:2px}
+.keyTable td{padding:8px 0;border-bottom:1px solid var(--paper-2);color:var(--soft)}
+.keyTable tr:last-child td{border-bottom:0}
+.keyTable td:first-child{width:128px;color:var(--on-paper);font-weight:600;white-space:nowrap}
+.kbd{
+  display:inline-block;font:600 12.5px/1.2 Consolas,"Cascadia Mono",ui-monospace,monospace;
+  background:var(--paper-2);color:var(--on-paper);padding:4px 7px;border-radius:6px;
+}
+.docFootLinks{display:flex;gap:16px;flex-wrap:wrap;margin-top:4px;font-size:14.5px;font-weight:600}
+.docFootLinks a{text-decoration:underline;text-underline-offset:3px}
+.docFootLinks a:hover{color:var(--soft)}
+
+.installGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:36px;align-items:stretch}
+.instCard{background:var(--frame);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px;color:var(--cream)}
+.instCard h3{font-family:var(--disp);font-size:22px;font-weight:550;letter-spacing:-.02em}
+.instCard p{font-size:15px;color:var(--muted);line-height:1.5}
+.cmdBox{
+  background:var(--ink);color:var(--cream);border-radius:12px;padding:16px 18px;
+  display:flex;gap:12px;align-items:flex-start;justify-content:space-between;
+}
+.cmdBox code{
+  font:13px/1.55 Consolas,"Cascadia Mono",ui-monospace,monospace;
+  overflow-wrap:anywhere;background:transparent!important;padding:0!important;color:#E9E2E4;flex:1;min-width:0;
+}
+.copyBtn{
+  flex:none;height:32px;padding:0 12px;border-radius:8px;
+  background:var(--raised);color:var(--cream);font-size:12.5px;font-weight:600;
+  transition:background .12s;
+}
+.copyBtn:hover{background:var(--hover)}
+.copyBtn:focus-visible{outline:none;box-shadow:0 0 0 2px #0F0E0F,0 0 0 4px #FFF8EE}
+.copyBtn.copied{background:#12A868;color:#0F0E0F}
+.instActions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.subLink{font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.subLink:hover{color:#fff}
+.smartNote{
+  margin-top:20px;background:var(--pop);border-radius:14px;padding:18px 22px;
+  font-size:14.5px;color:var(--muted);line-height:1.55;
+}
+.smartNote strong{font-weight:650;color:var(--cream)}
+.smartNote a{text-decoration:underline;text-underline-offset:3px;color:var(--cream)}
+.smartNote a:hover{color:#fff}
+
+footer{
+  position:relative;background:var(--paper) url("assets/light-day.jpg") center/cover no-repeat;
+  color:var(--on-paper);padding-block:clamp(56px,8vw,96px);
+}
+.footRow{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.footMeta{font-size:14.5px;color:rgba(23,21,26,.8);margin-top:14px}
+.footMeta a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(23,21,26,.35);transition:text-decoration-color .15s,opacity .15s}
+.footMeta a:hover{text-decoration-color:rgba(23,21,26,.95);opacity:1}
+.footMeta a:focus-visible{outline:2px solid #0F0E0F;outline-offset:2px;border-radius:3px}
+.footLinks{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:14px;font-weight:550;color:rgba(23,21,26,.86)}
+.footLinks a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(23,21,26,.35)}
+.footLinks a:hover{text-decoration-color:rgba(23,21,26,.9)}
+@media(max-width:900px){
+  nav .links a:not(.dlBtn){display:none}
+  .hero{padding:64px 0 220px}
+  .bleedFrame{margin-top:-170px}
+  .fGrid,.docGrid,.installGrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="pt-word" d="M0 840V30H378Q514 30 589 98Q665 166 665 285Q665 403 589 472Q514 540 378 540H152V840ZM152 409H369Q439 409 476 376Q512 343 512 285Q512 226 476 194Q439 161 369 161H152ZM1039 852Q943 852 871 813Q799 775 760 705Q721 635 721 540Q721 444 760 374Q799 304 871 266Q943 228 1039 228Q1137 228 1208 266Q1278 304 1317 374Q1356 444 1356 540Q1356 635 1317 706Q1278 776 1207 814Q1136 852 1039 852ZM1039 722Q1119 722 1163 673Q1207 625 1207 540Q1207 454 1163 406Q1119 358 1039 358Q958 358 914 406Q870 454 870 539Q870 625 914 673Q958 722 1039 722ZM1502 840V389H1428V240H1581V356H1623Q1647 296 1699 265Q1751 234 1818 234H1869V362H1812Q1730 362 1689 409Q1649 456 1649 534V840ZM2165 840Q2106 840 2073 810Q2040 780 2040 719V356H1935V240H2042V60H2188V240H2332V356H2189V723H2347V840ZM2635 851Q2530 851 2471 800Q2411 749 2411 665Q2411 577 2472 529Q2533 481 2646 481H2829V457Q2829 347 2701 347Q2593 347 2570 425H2421Q2440 329 2512 278Q2584 228 2702 228Q2833 228 2902 288Q2971 347 2971 461V691H3042V840H2889V744H2847Q2816 795 2763 823Q2711 851 2635 851ZM2657 736Q2706 736 2745 718Q2784 699 2806 668Q2829 636 2829 597V583H2654Q2553 583 2553 658Q2553 695 2581 716Q2608 736 2657 736ZM3130 840V0H3279V840ZM3782 840H3632V162H3361V30H4053V162H3782ZM4297 851Q4192 851 4132 800Q4073 749 4073 665Q4073 577 4134 529Q4194 481 4308 481H4490V457Q4490 347 4363 347Q4254 347 4232 425H4083Q4101 329 4174 278Q4246 228 4363 228Q4494 228 4564 288Q4633 347 4633 461V691H4703V840H4551V744H4509Q4478 795 4425 823Q4372 851 4297 851ZM4318 736Q4368 736 4406 718Q4445 699 4468 668Q4490 636 4490 597V583H4316Q4215 583 4215 658Q4215 695 4242 716Q4270 736 4318 736ZM5190 852Q5116 852 5063 824Q5010 796 4978 744H4936V840H4783V691H4858V0H5007V327H5011Q5038 279 5087 254Q5136 228 5203 228Q5289 228 5351 266Q5412 305 5444 375Q5477 445 5477 540Q5477 634 5443 704Q5410 775 5347 813Q5283 852 5190 852ZM5164 723Q5244 723 5286 674Q5328 626 5328 540Q5328 454 5286 406Q5244 357 5164 357Q5092 357 5049 397Q5007 438 5007 507V573Q5007 642 5049 683Q5092 723 5164 723Z"/>
+    <linearGradient id="pt-bk" gradientUnits="userSpaceOnUse" x1="1" y1="14" x2="7" y2="0">
+      <stop stop-color="#00583F"/><stop offset=".5" stop-color="#12A868"/><stop offset="1" stop-color="#D9EB5C"/>
+    </linearGradient>
+    <linearGradient id="pt-ft" gradientUnits="userSpaceOnUse" x1="7" y1="14" x2="13" y2="6">
+      <stop stop-color="#BFE650"/><stop offset=".5" stop-color="#FFA92B"/><stop offset="1" stop-color="#FFDB8A"/>
+    </linearGradient>
+    <g id="pt-mark-l">
+      <path fill="url(#pt-bk)" d="M0 14V5A5 5 0 0 1 10 5A5 5 0 0 0 5 10V14Z"/>
+      <path fill="url(#pt-ft)" d="M6 14V10A4 4 0 0 1 14 10V14Z"/>
+    </g>
+    <g id="pt-mark-s">
+      <path fill="url(#pt-bk)" d="M0 14V5A5 5 0 0 1 9.975 4.5A5.5 5.5 0 0 0 4.5 10V14Z"/>
+      <path fill="url(#pt-ft)" d="M6 14V10A4 4 0 0 1 14 10V14Z"/>
+    </g>
+  </defs>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="lock" href="#top" aria-label="PortalTab">
+      <svg class="mk" viewBox="0 0 14 14" aria-hidden="true"><use href="#pt-mark-s"/></svg>
+      <svg class="wm" viewBox="0 0 5477 840" fill="currentColor" aria-hidden="true"><use href="#pt-word"/></svg>
+    </a>
+    <div class="links">
+      <a href="#preview">App</a>
+      <a href="#why">How it works</a>
+      <a href="#docs">Docs</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/itsalielo/PortalTab">GitHub</a>
+      <a class="dlBtn" href="https://github.com/itsalielo/PortalTab/releases/latest/download/PortalTab.exe">Download v5.1.6</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>All your accounts.<br>None of the bloat.</h1>
+    <p class="sub">Run all your accounts side by side in one lightweight, optimized Windows app. Every session stays isolated and signed in (unless the login token expires on its own).</p>
+    <div class="heroCtas">
+      <a class="dlBtn big" href="https://github.com/itsalielo/PortalTab/releases/latest/download/PortalTab.exe">Download PortalTab v5.1.6 (.exe)</a>
+      <a class="dlBtn big ghost" href="#docs">Read the docs</a>
+    </div>
+    <p class="heroMeta">Free Windows 10 &amp; 11 portable app · Rust + Win32 + WebView2 · Zero telemetry</p>
+  </div>
+</header>
+
+<section class="bleedSec" id="preview">
+  <div class="wrap">
+    <div class="bleedFrame">
+      <img src="assets/app-preview.png" alt="PortalTab desktop app showing workspaces, awake and sleeping accounts, and the top-bar memory strip">
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="why">
+  <div class="wrap">
+    <h2>Built to stay light and out of your way.</h2>
+    <p class="lead">Direct, honest tools for power users running many accounts at once.</p>
+    <div class="fGrid">
+      <div class="fCard">
+        <div class="fPip"></div>
+        <h3>0 MB when asleep</h3>
+        <p>Background accounts close their WebView2 renderer cleanly while cookies stay intact on disk. Pick Ultra-light mode or a 1 to 6 account warm cap.</p>
+      </div>
+      <div class="fCard">
+        <div class="fPip"></div>
+        <h3>Voice, Shelf &amp; Clipboard</h3>
+        <p>One top bar next to every account: offline voice dictation (Parakeet, Moonshine, or API), drag-in/drag-out file Shelf, and auto-saved long clipboard clips.</p>
+      </div>
+      <div class="fCard">
+        <div class="fPip dim"></div>
+        <h3>0 MB when off</h3>
+        <p>Optional tracker &amp; pop-up blocker, per-account mute/zoom/proxy/UA/CSS, native site permissions, Windows notifications, split view, workspaces, and PIN lock.</p>
+      </div>
+    </div>
+    <p class="whyDaily"><strong>Made for my own daily use, functionality first.</strong> PortalTab started as a personal tool for running multiple accounts without bloat, tracking, or distractions. No marketing fluff, just software that stays out of your way.</p>
+  </div>
+</section>
+
+<section class="sec" id="docs">
+  <div class="wrap">
+    <h2>Documentation</h2>
+    <p class="lead">Everything you need to organize accounts, control memory, and configure PortalTab for daily work.</p>
+    <div class="docGrid">
+      <div class="docCard">
+        <h3>Accounts &amp; workspaces</h3>
+        <ul>
+          <li><strong>Isolated profiles:</strong> each account has its own cookies and storage on disk, so you can run multiple accounts for the same service at once.</li>
+          <li><strong>Custom icons &amp; Smart Fill:</strong> choose from 56 built-in icons, upload an image, or auto-fetch site favicons with edge-detected Fill or Fit framing.</li>
+          <li><strong>Workspaces &amp; drag-and-drop:</strong> group accounts into colored collapsible folders, drag accounts between workspaces, or put a whole workspace to sleep.</li>
+          <li><strong>Side-by-side Split View:</strong> open two accounts next to each other with <span class="kbd">Ctrl + \</span>.</li>
+        </ul>
+      </div>
+      <div class="docCard">
+        <h3>Memory &amp; sleep cap</h3>
+        <ul>
+          <li><strong>Awake limit (1 to 6):</strong> pick how many accounts stay loaded at once in <strong>Settings → Memory and sleep</strong>. Ultra-light mode sleeps background accounts right away.</li>
+          <li><strong>Top-bar memory strip:</strong> shows up to 8 portals at a glance: green means awake, warm amber means paused, dark means asleep at 0 MB.</li>
+          <li><strong>Live RAM breakdown:</strong> click the memory readout to inspect shell overhead, voice engine usage (or inactive), active account, and background accounts.</li>
+        </ul>
+      </div>
+      <div class="docCard">
+        <h3>Top-bar tools</h3>
+        <ul>
+          <li><strong>Voice:</strong> 1-click dictation straight into any chat box. Choose local offline models (Parakeet or Moonshine) or your own OpenAI-compatible API endpoint. Unload right after each take or after an idle timer.</li>
+          <li><strong>Shelf:</strong> stash files, links, or text snippets and drag them directly into any open account. Hover over a sidebar account for 350 ms while dragging to switch to it first.</li>
+          <li><strong>Clipboard:</strong> keeps recent copies handy. Long text can automatically convert into ready-to-drop <code>.md</code> or <code>.txt</code> files.</li>
+          <li><strong>Folders &amp; Notes:</strong> pin quick-access folders and keep both a global scratchpad and private per-account notes.</li>
+        </ul>
+      </div>
+      <div class="docCard">
+        <h3>Permissions, notifications &amp; privacy</h3>
+        <ul>
+          <li><strong>Site permissions:</strong> native in-app prompts handle Camera, Mic, Location, Clipboard, and more. Review or reset overrides anytime from the top-right shield button.</li>
+          <li><strong>Windows notifications:</strong> toggle globally from the top-bar bell icon or mute individual accounts inside the Permissions manager.</li>
+          <li><strong>Power-user controls:</strong> per-account mute, zoom, HTTP/SOCKS5 proxy, custom user agent, custom CSS, and an opt-in tracker &amp; pop-up blocker that uses 0 MB when off.</li>
+          <li><strong>PIN lock:</strong> protect your desk with a 4 to 8 digit salted PIN and hide notification previews while locked.</li>
+        </ul>
+      </div>
+      <div class="docCard">
+        <h3>Keyboard shortcuts</h3>
+        <table class="keyTable">
+          <tr><td><span class="kbd">Ctrl + B</span></td><td>Collapse or expand the sidebar rail</td></tr>
+          <tr><td><span class="kbd">Ctrl + \</span></td><td>Toggle side-by-side Split View</td></tr>
+          <tr><td><span class="kbd">Ctrl + Shift + L</span></td><td>Lock PortalTab with your PIN</td></tr>
+          <tr><td><span class="kbd">Esc</span></td><td>Close the open panel or menu</td></tr>
+        </table>
+        <p style="font-size:13.5px;margin-top:4px">Your voice dictation hotkey can be customized inside <strong>Settings → Voice</strong>.</p>
+      </div>
+      <div class="docCard">
+        <h3>Portable data, backups &amp; updates</h3>
+        <p>PortalTab stores all accounts, sessions, notes, Shelf items, and settings inside a <code>PortalTab-data</code> folder right next to <code>PortalTab.exe</code>.</p>
+        <ul>
+          <li><strong>Backups:</strong> export a portable backup archive from Settings. Backups can include signed-in cookies, so store them securely.</li>
+          <li><strong>Updating:</strong> close PortalTab and replace <code>PortalTab.exe</code> (or re-run the Command Prompt line below). Your <code>PortalTab-data</code> folder is never touched.</li>
+        </ul>
+        <div class="docFootLinks">
+          <a href="https://github.com/itsalielo/PortalTab/blob/main/CHANGELOG.md">Full changelog</a>
+          <a href="https://github.com/itsalielo/PortalTab/issues/new/choose">Report a bug</a>
+          <a href="https://github.com/itsalielo/PortalTab/blob/main/LICENSE">License</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="install">
+  <div class="wrap">
+    <h2>Up and running in ten seconds.</h2>
+    <p class="lead">Requires Windows 10 or 11 (64-bit). Nothing extra to install, because WebView2 is already built into Windows.</p>
+    <div class="installGrid">
+      <div class="instCard">
+        <h3>Option 1: Command Prompt (recommended)</h3>
+        <p>Open Command Prompt (<code>Win</code>, type <code>cmd</code>, press Enter) and paste this single line. It downloads PortalTab into your user folder and launches it right away.</p>
+        <div class="cmdBox">
+          <code id="installCmd">mkdir "%LOCALAPPDATA%\PortalTab" 2&gt;nul &amp;&amp; curl -fSL https://github.com/itsalielo/PortalTab/releases/latest/download/PortalTab.exe -o "%LOCALAPPDATA%\PortalTab\PortalTab.exe" &amp;&amp; start "" "%LOCALAPPDATA%\PortalTab\PortalTab.exe"</code>
+          <button class="copyBtn" id="copyCmd" type="button" aria-label="Copy install command">Copy</button>
+        </div>
+      </div>
+      <div class="instCard">
+        <h3>Option 2: Direct download</h3>
+        <p>Fully portable: your accounts, sessions, notes, Shelf, and settings live in a <code>PortalTab-data</code> folder right next to <code>PortalTab.exe</code>.</p>
+        <div class="instActions">
+          <a class="dlBtn big" href="https://github.com/itsalielo/PortalTab/releases/latest/download/PortalTab.exe">Download PortalTab.exe</a>
+          <a class="subLink" href="https://github.com/itsalielo/PortalTab/releases/latest">View release &amp; SHA256SUMS.txt</a>
+        </div>
+        <p style="font-size:13.5px">To update later, close PortalTab and replace <code>PortalTab.exe</code>. Your data folder is never touched.</p>
+      </div>
+    </div>
+    <div class="smartNote">
+      <strong>Windows SmartScreen note:</strong> PortalTab is a free indie app without a paid Windows code-signing certificate yet, so Windows may show a &ldquo;Windows protected your PC&rdquo; popup on first launch. Click <strong>More info &rarr; Run anyway</strong> (or install via Command Prompt above). You can inspect the <a href="https://www.virustotal.com/gui/file/acf613eaa1cf0ba1195e7ec5d3927b823cf0f3437c715ca5bfaa0da8431b6c51">VirusTotal scan report for <code>v5.1.6</code></a> (any Microsoft / Windows Defender flag there is a common machine-learning false positive simply because the app does not have a paid Windows code signature) or verify the binary locally using <code>SHA256SUMS.txt</code>.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footRow">
+      <div>
+        <div class="lock" style="font-size:clamp(34px,5vw,56px);color:#0F0E0F">
+          <svg class="mk" viewBox="0 0 14 14"><use href="#pt-mark-l"/></svg>
+          <svg class="wm" viewBox="0 0 5477 840" fill="currentColor"><use href="#pt-word"/></svg>
+        </div>
+        <p class="footMeta">v5.1.6 &middot; Free Windows 10 &amp; 11 desktop app &middot; Designed by <a href="https://alielo.com" target="_blank" rel="noopener noreferrer">Ali El Otmani</a></p>
+        <div class="footLinks">
+          <a href="https://github.com/itsalielo/PortalTab">GitHub</a>
+          <a href="https://github.com/itsalielo/PortalTab/blob/main/CHANGELOG.md">Changelog</a>
+          <a href="https://github.com/itsalielo/PortalTab/issues/new/choose">Report a Bug</a>
+          <a href="https://github.com/itsalielo/PortalTab/blob/main/LICENSE">License</a>
+        </div>
+      </div>
+      <a class="dlBtn big darkBtn" href="https://github.com/itsalielo/PortalTab/releases/latest/download/PortalTab.exe">Download PortalTab v5.1.6 (.exe)</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn = document.getElementById("copyCmd");
+  var code = document.getElementById("installCmd");
+  if (!btn || !code) return;
+  btn.addEventListener("click", function(){
+    var txt = code.textContent.trim();
+    var done = function(){
+      btn.textContent = "Copied";
+      btn.classList.add("copied");
+      setTimeout(function(){ btn.textContent = "Copy"; btn.classList.remove("copied"); }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch(e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>

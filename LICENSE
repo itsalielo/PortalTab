@@ -1,0 +1,33 @@
+PortalTab Software License (Freeware, All Rights Reserved)
+
+Copyright (c) 2026 Ali El Otmani. All rights reserved.
+
+PortalTab is proprietary, closed-source freeware. Its source code is not
+included in this repository and is not licensed for inspection, modification,
+or reuse.
+
+What you are allowed to do:
+- Download and use PortalTab free of charge for personal or commercial use.
+- Share unmodified, official copies of PortalTab as long as this license notice
+  and attribution to Ali El Otmani are kept intact.
+
+What you are not allowed to do:
+- Sell, rent, lease, sublicense, or charge money for PortalTab (by itself or
+  bundled as a paid product).
+- Modify, patch, decompile, disassemble, reverse engineer, or create derivative
+  works of PortalTab, except where explicitly permitted by applicable law.
+- Remove, alter, or obscure any copyright, trademark, or attribution notices.
+
+Disclaimer of Warranty:
+PORTALTAB IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Third-Party Font Notice:
+The Funnel Display and Funnel Sans web font files located under docs/assets/
+are licensed separately under the SIL Open Font License 1.1. See
+docs/assets/OFL-LICENSE.txt for the full font license text.
