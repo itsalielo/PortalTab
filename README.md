@@ -19,9 +19,9 @@
 <br />
 
 <p align="center">
-  <img src="docs/assets/app-preview.png" alt="PortalTab with three Gmail accounts, two Instagrams and two Discords in the sidebar. Two of the Gmail accounts are open side by side." width="100%" />
+  <img src="docs/assets/app-preview.png" alt="PortalTab with ten accounts in three workspaces. Discord and Slack are open side by side." width="100%" />
 </p>
-<p align="center"><sub>The PortalTab interface, shown with sample accounts and sample mail.</sub></p>
+<p align="center"><sub>PortalTab with sample accounts, showing the public pages of Discord and Slack.</sub></p>
 
 ---
 
@@ -32,7 +32,7 @@ PortalTab is for anyone with several accounts on the same sites: two Gmails, thr
 - **Tell accounts apart.** Each new account on the same site gets its own color. Group them in colored workspaces, or open two side by side with `Ctrl+\`.
 - **Use little memory.** Accounts you leave pause after 3 minutes and close completely after 15, down to **0 MB**. They stay signed in. You choose how many stay awake, from 1 to 6.
 - **Keep your tools close.** One bar above every account holds Voice, Shelf, Clipboard, Folders and Notes.
-- **Set each account up.** Mute, zoom, proxy, custom CSS, site permissions and notifications are per account.
+- **Set each account up its own way.** Each one can have its own HTTP or SOCKS5 proxy, user agent, custom CSS, site permissions, zoom and mute. Add your own blocked domains, and open developer tools on any account.
 - **Lock it.** `Ctrl+Shift+L` locks the window with your PIN.
 
 <br />
@@ -101,7 +101,7 @@ PortalTab has no account, no server and no analytics. Everything it saves is in 
 - [**Report a bug**](https://github.com/itsalielo/PortalTab/issues/new/choose): found an issue or have an idea?
 - [**License**](LICENSE): free to use for Windows.
 
-## Open source inside
+## Open source notice
 
 Voice runs on [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and [ONNX Runtime](https://github.com/microsoft/onnxruntime), with NVIDIA's [Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) and Moonshine AI's [Moonshine](https://github.com/moonshine-ai/moonshine) models. Thank you to everyone who made them. All credits and licenses are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 

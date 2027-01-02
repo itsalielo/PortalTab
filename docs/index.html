@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PortalTab: all your accounts in one Windows app</title>
-<meta name="description" content="Stay signed in to several Gmail, Instagram, Discord or X accounts at once. A free, light desktop app for Windows 10 and 11.">
+<meta name="description" content="Stay signed in to several Gmail, Instagram, Discord or Slack accounts at once. A free, light desktop app for Windows 10 and 11.">
 <meta property="og:title" content="PortalTab: all your accounts in one Windows app">
 <meta property="og:description" content="Stay signed in to several accounts on the same site, side by side. Free for Windows 10 and 11.">
 <meta property="og:type" content="website">
@@ -87,7 +87,7 @@ nav .links a:not(.dlBtn):hover{color:#fff}
   font-size:clamp(44px,6vw,74px);line-height:.96;letter-spacing:-.045em;
   max-width:20ch;
 }
-.hero p.sub{margin-top:32px;font-size:clamp(18px,1.5vw,20px);color:#E9E2E4;max-width:52ch;line-height:1.5}
+.hero p.sub{margin-top:32px;font-size:clamp(18px,1.5vw,20px);color:#E9E2E4;max-width:56ch;line-height:1.5;text-wrap:balance}
 .heroCtas{display:flex;gap:12px;flex-wrap:wrap;margin-top:38px;justify-content:center}
 .heroMeta{font-size:15.5px;color:#FFF8EE;margin-top:24px;letter-spacing:.005em}
 
@@ -176,34 +176,112 @@ footer{
 .footLinks a:hover{text-decoration-color:rgba(23,21,26,.9)}
 /* --- screens, rows, privacy, phone --- */
 .shotNote{max-width:1100px;margin:18px auto 0;font-size:15px;color:var(--soft);text-align:center}
-.rows{display:grid;gap:clamp(56px,7vw,96px);margin-top:clamp(40px,5vw,64px)}
-.row2{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,72px);align-items:center}
-.row2:nth-child(even){grid-template-columns:7fr 5fr}
-.row2:nth-child(even) .txt{order:2}
-.row2 h3{font-family:var(--disp);font-weight:500;font-size:clamp(26px,2.8vw,36px);letter-spacing:-.03em;line-height:1.08}
-.row2 p{font-size:17px;line-height:1.55;color:var(--muted);margin-top:16px;max-width:44ch}
-.row2 img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid rgba(255,248,238,.12)}
-.madeBy{margin-top:clamp(56px,7vw,96px);font-size:17px;color:var(--muted);max-width:60ch}
+/* "Light enough" section: paper ground, one deep green panel, then one field of light behind two panels */
+#why{padding-top:clamp(36px,4vw,56px);padding-bottom:0}
+.pan{position:relative;border-radius:28px;overflow:hidden;isolation:isolate}
+.pan h3{font-family:var(--disp);font-weight:500;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+.pan p{font-size:17px;line-height:1.5}
+.panSleep{
+  margin-top:clamp(32px,4vw,52px);padding:clamp(24px,4vw,52px) clamp(20px,4vw,52px) 0;color:var(--cream);
+  background:radial-gradient(90% 120% at 12% 0%,#0B6B4C 0%,#00583F 32%,#043B2C 68%,#06291E 100%);
+}
+.panSleep::before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.22;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.4 0 0 0 -.3'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.sleepTop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px clamp(28px,5vw,72px);align-items:end}
+.sleepTop h3{font-size:clamp(46px,7.4vw,96px);line-height:.92;letter-spacing:-.05em}
+.sleepTop h3{white-space:nowrap}
+.sleepTop p{justify-self:end;color:#E4EBDD;max-width:44ch}
+.portals{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(8px,1.2vw,16px);margin-top:clamp(36px,5vw,68px)}
+.portal{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  aspect-ratio:5/8;padding:26% 6px 16px;border-radius:999px 999px 0 0;overflow:hidden;isolation:isolate;
+  background:#0A2019;color:#B9C6BC;text-align:center;transition:color .3s ease,background .14s ease;
+}
+.portal:hover{background:#0F2C22}
+.portal:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.portal::before{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:url("assets/light-field.jpg") var(--x,50%) 20%/auto 190%;
+  clip-path:inset(100% 0 0);transition:clip-path .45s cubic-bezier(.3,1,.4,1);
+}
+.portal[aria-pressed=true]{color:var(--ink)}
+.portal[aria-pressed=true]::before{clip-path:inset(0)}
+.portal svg{width:36%;height:auto;aspect-ratio:1;flex:none}
+.portal b,.portal span{display:block;line-height:1.3}
+.portal b{font-size:17px;font-weight:600}
+.portal span{font-size:15px}
+.portal .st{margin-top:10px;font-weight:600}
+.pans{display:grid;grid-template-columns:7fr 5fr;gap:clamp(12px,1.6vw,20px);margin-top:clamp(12px,1.6vw,20px)}
+.pans .pan{display:flex;flex-direction:column;color:var(--ink);background:#BFE650 url("assets/light-field.jpg") no-repeat}
+.pans .pan:first-child{background-size:auto 112%;background-position:0 40%}
+.pans .pan:last-child{background-size:auto 112%;background-position:100% 40%}
+.pans .txt{padding:clamp(24px,3vw,40px) clamp(20px,3vw,40px) 0}
+.pans h3{font-size:clamp(28px,3vw,40px);max-width:15ch}
+.pans p{margin-top:14px;max-width:46ch}
+.shot{margin:clamp(28px,3vw,40px) 0 0 clamp(20px,3vw,40px);flex:1;min-height:clamp(280px,31vw,400px);border-radius:16px 0 0;overflow:hidden;background:var(--ink);box-shadow:0 18px 48px rgba(15,14,15,.28)}
+.shot img{display:block;height:100%;width:100%;object-fit:cover;object-position:0 0}
+.shot.crop{position:relative;min-height:clamp(340px,31vw,400px)}
+.shot.crop img{position:absolute;top:0;left:0;width:124%;max-width:none;height:auto;margin-left:-17.7%}
+.madeBy{margin-top:clamp(28px,3vw,40px);font-size:17px;color:var(--soft);max-width:60ch}
+#features{padding-top:clamp(64px,8vw,112px);padding-bottom:0}
+.powTop{display:grid;grid-template-columns:7fr 5fr;gap:16px clamp(28px,5vw,72px);align-items:end}
+.powTop .lead{margin:0;max-width:44ch}
+.powShot{margin-top:clamp(32px,4vw,52px);padding:clamp(20px,4vw,52px) clamp(20px,4vw,52px) 0;background:#FBF8F1 url("assets/light-day.jpg") 50% 100%/cover no-repeat}
+.powShot img{display:block;height:auto}
+.powShot .big{width:88%;border-radius:12px 12px 0 0;box-shadow:0 24px 64px rgba(15,14,15,.3)}
+.powShot .small{position:absolute;right:clamp(20px,4vw,52px);bottom:clamp(20px,4vw,44px);width:29%;border-radius:clamp(10px,1.3vw,16px);box-shadow:0 20px 56px rgba(0,0,0,.5),0 0 0 1px rgba(255,248,238,.12)}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(24px,3.4vw,48px);margin-top:clamp(28px,3vw,40px)}
+.specs div{padding:20px 0 22px;border-top:1px solid rgba(23,21,26,.16)}
+.specs h3{font-family:var(--disp);font-size:20px;font-weight:550;letter-spacing:-.02em}
+.specs p{font-size:16px;line-height:1.5;color:var(--soft);margin-top:6px;max-width:36ch}
 .keep{display:grid;grid-template-columns:repeat(2,1fr);column-gap:clamp(28px,5vw,72px);margin-top:40px}
 .keep div{padding:24px 0;border-top:1px solid rgba(23,21,26,.16)}
 .keep h3{font-family:var(--disp);font-size:22px;font-weight:550;letter-spacing:-.02em}
 .keep p{font-size:16.5px;line-height:1.55;color:var(--soft);margin-top:8px;max-width:54ch}
 .keep code{font:15px/1.35 Consolas,"Cascadia Mono",ui-monospace,monospace;background:var(--paper-2);color:var(--on-paper);padding:2px 6px;border-radius:5px}
 .keep a,.instCard p a{text-decoration:underline;text-underline-offset:3px}
+.voicePic{grid-column:2;grid-row:3/span 2;align-self:center;padding:clamp(18px,2.4vw,32px) 0 0 clamp(18px,2.4vw,32px);border-radius:28px;overflow:hidden;background:#BFE650 url("assets/light-field.jpg") 50% 40%/cover}
+.voicePic img{display:block;width:100%;height:auto;border-radius:14px 0 0}
+.permCard{grid-column:2;grid-row:2/span 3}
+.docPic{position:relative;flex:1;min-height:600px;margin:12px -28px -28px;border-radius:0 0 18px 18px;overflow:hidden;background:#BFE650 url("assets/light-field.jpg") 60% 60%/cover}
+.docPic img{display:block;position:absolute;height:auto;box-shadow:0 18px 48px rgba(15,14,15,.3)}
+.docPic img:first-child{left:28px;right:0;top:28px;width:calc(100% - 28px);border-radius:14px 0 0 0}
+.docPic .pop{right:28px;bottom:-40px;width:58%;border-radius:16px}
 #docs{border-top:1px solid rgba(23,21,26,.12)}
 .phoneOnly{display:none}
 #privacy .lead{max-width:56ch}
+@media(prefers-reduced-motion:reduce){.portal,.portal::before{transition:none}}
 @media(max-width:900px){
   nav .links a:not(.dlBtn){display:none}
   .hero{padding:64px 0 220px}
   .bleedFrame{margin-top:-170px}
-  .docGrid,.installGrid,.keep,.row2,.row2:nth-child(even){grid-template-columns:1fr}
-  .row2:nth-child(even) .txt{order:0}
+  .docGrid,.installGrid,.keep,.sleepTop,.pans,.powTop{grid-template-columns:1fr}
+  .sleepTop p{justify-self:start}
+  .voicePic,.permCard{grid-column:auto;grid-row:auto}
+  .voicePic{margin-top:8px}
+  .specs{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:640px){
   .phoneOnly{display:inline-flex}
   .pcOnly{display:none!important}
   .docCard,.instCard{padding:24px 20px}
+  .pan{border-radius:22px}
+  .specs{grid-template-columns:1fr}
+  .powShot{padding-right:0}
+  .powShot .big{width:100%;aspect-ratio:10/13;object-fit:cover;object-position:20.5% 0;border-radius:12px 0 0}
+  .powShot .small{position:relative;right:auto;bottom:auto;width:calc(100% - clamp(20px,4vw,52px));margin:-64px 0 20px;border-radius:14px}
+  .powShot .big{border-radius:12px 0 0 12px}
+  .docPic{margin:12px -20px -24px;min-height:0;aspect-ratio:10/14}
+  .voicePic img{width:128%;max-width:none}
+  .docPic img:first-child{left:auto;right:0;top:20px;width:130%;max-width:none;border-radius:0}
+  .docPic .pop{right:20px;bottom:-30px;width:66%;border-radius:12px}
+  .portals{grid-template-columns:repeat(3,1fr);row-gap:0}
+  .portal:nth-child(-n+3){border-radius:50% 50% 10px 10px/29% 29% 10px 10px;margin-bottom:10px}
+  .portal{aspect-ratio:5/8.6;padding-bottom:12px}
+  .portal b{font-size:min(17px,4.3vw)}
+  .portal span{font-size:min(15px,3.7vw)}
   .cmdBox{flex-direction:column}
 }
 </style>
@@ -218,6 +296,11 @@ footer{
     <linearGradient id="pt-ft" gradientUnits="userSpaceOnUse" x1="7" y1="14" x2="13" y2="6">
       <stop stop-color="#BFE650"/><stop offset=".5" stop-color="#FFA92B"/><stop offset="1" stop-color="#FFDB8A"/>
     </linearGradient>
+    <symbol id="g-gmail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m3.8 7 8.2 6 8.2-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="g-figma" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M9.5 4h2.5v5H9.5a2.5 2.5 0 1 1 0-5ZM12 4h2.5a2.5 2.5 0 0 1 0 5H12V4ZM9.5 9H12v5H9.5a2.5 2.5 0 0 1 0-5ZM12 9h2.5a2.5 2.5 0 1 1 0 5H12V9ZM9.5 14H12v2.5a2.5 2.5 0 1 1-2.5-2.5Z"/></symbol>
+    <symbol id="g-slack" viewBox="0 0 24 24"><rect x="4" y="9" width="7" height="2.6" rx="1.3" fill="currentColor"/><rect x="13" y="12.4" width="7" height="2.6" rx="1.3" fill="currentColor"/><rect x="9" y="13" width="2.6" height="7" rx="1.3" fill="currentColor"/><rect x="12.4" y="4" width="2.6" height="7" rx="1.3" fill="currentColor"/></symbol>
+    <symbol id="g-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="g-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M19.3 5.8a16.4 16.4 0 0 0-4.1-1.3l-.5 1a15 15 0 0 0-5.4 0l-.5-1a16.4 16.4 0 0 0-4.1 1.3C2.1 9.6 1.4 13.3 1.7 17a16.6 16.6 0 0 0 5 2.5l1.1-1.8c-.6-.2-1.2-.5-1.7-.9l.4-.3a11.7 11.7 0 0 0 11 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.8a16.6 16.6 0 0 0 5-2.5c.4-4.3-.7-8-3-11.2ZM8.5 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></symbol>
     <g id="pt-mark-l">
       <path fill="url(#pt-bk)" d="M0 14V5A5 5 0 0 1 10 5A5 5 0 0 0 5 10V14Z"/>
       <path fill="url(#pt-ft)" d="M6 14V10A4 4 0 0 1 14 10V14Z"/>
@@ -237,6 +320,7 @@ footer{
     </a>
     <div class="links">
       <a href="#why">How it works</a>
+      <a href="#features">Features</a>
       <a href="#privacy">Privacy</a>
       <a href="#docs">Docs</a>
       <a href="https://github.com/itsalielo/PortalTab">GitHub</a>
@@ -249,7 +333,7 @@ footer{
 <header class="hero" id="top">
   <div class="wrap">
     <h1>All your accounts.<br>None of the bloat.</h1>
-    <p class="sub">Two Gmails, three Instagrams, work and personal Discord. Stay signed in to all of them in one light Windows app.</p>
+    <p class="sub">Two Gmails, three Instagrams, work and personal Discord. All signed in at once, each with its own proxy, permissions and CSS.</p>
     <div class="heroCtas">
       <a class="dlBtn big pcOnly" href="https://github.com/itsalielo/PortalTab/releases/latest/download/PortalTab.exe">Download for Windows</a>
       <button class="dlBtn big phoneOnly" type="button" id="sendPc">Copy the link for your PC</button>
@@ -263,39 +347,70 @@ footer{
   <div class="wrap">
     <div class="bleedFrame">
       <picture>
-        <source media="(max-width:640px)" srcset="assets/app-preview-phone.png" width="1120" height="1280">
-        <img src="assets/app-preview.png" width="2872" height="1764" alt="PortalTab with three Gmail accounts, two Instagrams and two Discords in the sidebar. Two of the Gmail accounts are open side by side.">
+        <source media="(max-width:640px)" srcset="assets/app-preview-phone.webp" width="1120" height="1280">
+        <img src="assets/app-preview.webp" width="2872" height="1764" alt="PortalTab with ten accounts in three workspaces. Discord and Slack are open side by side.">
       </picture>
     </div>
-    <p class="shotNote">The PortalTab interface, shown with sample accounts and sample mail.</p>
+    <p class="shotNote">PortalTab with sample accounts, showing the public pages of Discord and Slack.</p>
   </div>
 </section>
 
-<section class="sec dark" id="why">
+<section class="sec" id="why">
   <div class="wrap">
     <h2>Light enough to stay open all day.</h2>
-    <div class="rows">
-      <div class="row2">
+    <div class="pan panSleep">
+      <div class="sleepTop">
+        <h3>0 MB<br>while asleep</h3>
+        <p>Accounts you leave pause after three minutes and close completely after fifteen. They stay signed in and wake with a click. You choose how many stay awake, from one to six. Try it on these.</p>
+      </div>
+      <div class="portals" id="portals" role="group" aria-label="Sample accounts. Press one to wake it or put it to sleep.">
+        <button class="portal" type="button" aria-pressed="true" style="--x:8%"><svg aria-hidden="true"><use href="#g-instagram"/></svg><span><b>Instagram</b><span>Portfolio</span><span class="st">Awake</span></span></button>
+        <button class="portal" type="button" aria-pressed="false" style="--x:52%"><svg aria-hidden="true"><use href="#g-instagram"/></svg><span><b>Instagram</b><span>Lettering</span><span class="st">0 MB</span></span></button>
+        <button class="portal" type="button" aria-pressed="true" style="--x:52%"><svg aria-hidden="true"><use href="#g-figma"/></svg><span><b>Figma</b><span>Coffee bar</span><span class="st">Awake</span></span></button>
+        <button class="portal" type="button" aria-pressed="false" style="--x:70%"><svg aria-hidden="true"><use href="#g-slack"/></svg><span><b>Slack</b><span>Coffee bar</span><span class="st">0 MB</span></span></button>
+        <button class="portal" type="button" aria-pressed="false" style="--x:30%"><svg aria-hidden="true"><use href="#g-gmail"/></svg><span><b>Gmail</b><span>Clients</span><span class="st">0 MB</span></span></button>
+        <button class="portal" type="button" aria-pressed="true" style="--x:92%"><svg aria-hidden="true"><use href="#g-discord"/></svg><span><b>Discord</b><span>Commissions</span><span class="st">Awake</span></span></button>
+      </div>
+    </div>
+    <div class="pans">
+      <div class="pan">
         <div class="txt">
           <h3>The same site, as many times as you need</h3>
-          <p>Every account keeps its own sign-in, so you never log out to switch. Accounts on the same site each get their own color, and you can open two of them side by side.</p>
+          <p>Sign in to each one once and never log out to switch. Colors tell them apart, and two can sit side by side.</p>
         </div>
-        <img src="assets/feature-add.png" width="1320" height="990" loading="lazy" alt="The Add account panel open beside three Gmail accounts in three different colors.">
+        <div class="shot"><img src="assets/feature-add.png" width="1320" height="990" loading="lazy" alt="The Add account panel, adding one more Instagram beside two others."></div>
       </div>
-      <div class="row2">
-        <div class="txt">
-          <h3>0 MB while asleep</h3>
-          <p>Accounts you leave pause after three minutes and close completely after fifteen. They stay signed in and wake with a click. You choose how many stay awake, from one to six.</p>
-        </div>
-        <img src="assets/feature-sleep.png" width="1240" height="930" loading="lazy" alt="Memory and sleep settings: how many accounts stay awake, and how soon idle ones sleep.">
-      </div>
-      <div class="row2">
+      <div class="pan">
         <div class="txt">
           <h3>Tools that follow you between accounts</h3>
-          <p>Dictate into any chat box, keep files and links on a shelf, find recent copies, open your folders and write notes. They sit in one bar above every account.</p>
+          <p>Dictate into any chat box, keep files and links on a shelf, find recent copies, open your folders and write notes. All in one bar at the top.</p>
         </div>
-        <img src="assets/feature-tools.png" width="1240" height="930" loading="lazy" alt="The top bar with Voice, Shelf, Clipboard, Folders and Notes. The shelf is open with two kept items and a download.">
+        <div class="shot crop"><img src="assets/feature-tools.png" width="1240" height="1160" loading="lazy" alt="The top bar with Voice, Shelf, Clipboard, Folders and Notes. The shelf is open with two kept items and a download."></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="features">
+  <div class="wrap">
+    <div class="powTop">
+      <h2>Every account, set up its own way.</h2>
+      <p class="lead">This Slack runs through a proxy and wears custom CSS. The other one is untouched.</p>
+    </div>
+    <div class="pan powShot">
+      <img class="big" src="assets/feature-power.webp" width="2872" height="1764" loading="lazy" alt="Edit account open on its Advanced tab, with zoom, a SOCKS5 proxy, user agent, custom CSS and site permissions. Behind it, Slack is turned dark by the custom CSS.">
+      <img class="small" src="assets/feature-permissions.png" width="808" height="1104" loading="lazy" alt="Permissions for one Discord account: microphone and camera allowed, location denied.">
+    </div>
+    <div class="specs">
+      <div><h3>Proxy</h3><p>HTTP or SOCKS5. Leave it empty for your normal connection.</p></div>
+      <div><h3>User agent</h3><p>Set your own, or keep the default.</p></div>
+      <div><h3>Custom CSS</h3><p>Restyle a site, or hide the parts you never use.</p></div>
+      <div><h3>Permissions</h3><p>Ask, allow or deny camera, microphone, location, files and autoplay.</p></div>
+      <div><h3>Zoom and mute</h3><p>Small text here, silence there. Both stay as you left them.</p></div>
+      <div><h3>Split view</h3><p>Two pages side by side with <span class="kbd">Ctrl + \</span></p></div>
+      <div><h3>Block list</h3><p>Trackers, pop-ups and any domain you add.</p></div>
+      <div><h3>Developer tools</h3><p>Inspect any page without leaving the app.</p></div>
+      <div><h3>Backups</h3><p>Your whole setup in one file, with or without sign-ins.</p></div>
     </div>
     <p class="madeBy">I made PortalTab to run my own accounts every day, and I still do.</p>
   </div>
@@ -311,7 +426,8 @@ footer{
       <div><h3>Voice API key</h3><p>Only needed if you choose cloud dictation. It is saved as plain text in <code>PortalTab-data</code> and sent only to the voice service you enter. Offline dictation needs no key and keeps your voice on the PC.</p></div>
       <div><h3>Backups</h3><p>A backup holds your settings, notes and any API key. You choose whether it includes your sign-ins. Keep the file as private as your passwords.</p></div>
       <div><h3>What goes online</h3><p>The sites you open. Cloud dictation, if you turn it on. Voice models, when you agree to download one. And an optional daily check to GitHub for the latest version, off by default.</p></div>
-      <div><h3>Open source inside</h3><p>Voice runs on sherpa-onnx and ONNX Runtime, with NVIDIA&rsquo;s Parakeet and Moonshine AI&rsquo;s models. <a href="https://github.com/itsalielo/PortalTab/blob/main/THIRD-PARTY-NOTICES.md">See all credits and licenses</a>.</p></div>
+      <div><h3>Open source notice</h3><p>Voice runs on sherpa-onnx and ONNX Runtime. Parakeet is by NVIDIA, under CC BY 4.0. Moonshine is by Moonshine AI, under MIT. <a href="https://github.com/itsalielo/PortalTab/blob/main/THIRD-PARTY-NOTICES.md">See all credits and licenses</a>.</p></div>
+      <figure class="voicePic"><img src="assets/feature-voice.png" width="1180" height="760" loading="lazy" alt="Voice settings with three engines: Parakeet, offline and most accurate; Moonshine, offline, light and fast; and Cloud, with your own API key."></figure>
     </div>
   </div>
 </section>
@@ -337,6 +453,19 @@ footer{
           <li><strong>Ultra-light mode</strong> puts every account but the open one to sleep right away.</li>
         </ul>
       </div>
+      <div class="docCard permCard">
+        <h3>Permissions and notifications</h3>
+        <ul>
+          <li>PortalTab asks before a site uses your camera, microphone or location.</li>
+          <li>The shield button shows your past answers and resets them.</li>
+          <li>The bell turns Windows notifications on or off.</li>
+          <li>An optional blocker stops trackers and pop-ups.</li>
+        </ul>
+        <div class="docPic">
+          <img src="assets/feature-ask.png" width="1240" height="800" loading="lazy" alt="Discord asks for the microphone, with Deny, Allow and Remember for this account.">
+          <img class="pop" src="assets/feature-permissions.png" width="808" height="1104" loading="lazy" alt="Permissions for Discord: microphone, camera and notifications allowed, location and autoplay denied.">
+        </div>
+      </div>
       <div class="docCard">
         <h3>Top bar tools</h3>
         <ul>
@@ -344,15 +473,6 @@ footer{
           <li><strong>Shelf:</strong> drop files, links or text on it, then drag them into any account.</li>
           <li><strong>Clipboard:</strong> recent copies. Very long text can become a file you can drag.</li>
           <li><strong>Folders and Notes:</strong> shortcuts to your folders, and one notepad for everything.</li>
-        </ul>
-      </div>
-      <div class="docCard">
-        <h3>Permissions and notifications</h3>
-        <ul>
-          <li>PortalTab asks before a site uses your camera, microphone or location.</li>
-          <li>The shield button shows and resets what each account may do.</li>
-          <li>The bell turns Windows notifications on or off. You can also mute one account.</li>
-          <li>An optional blocker stops trackers and pop-ups.</li>
         </ul>
       </div>
       <div class="docCard">
@@ -472,6 +592,27 @@ footer{
       done();
     }
   });
+})();
+(function(){
+  var box = document.getElementById("portals");
+  if (!box) return;
+  var all = [].slice.call(box.querySelectorAll(".portal"));
+  function set(p, on){
+    p.setAttribute("aria-pressed", on);
+    p.querySelector(".st").textContent = on ? "Awake" : "0 MB";
+  }
+  all.forEach(function(p){
+    p.addEventListener("click", function(){ p.used = true; set(p, p.getAttribute("aria-pressed") !== "true"); });
+  });
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  var lit = all.filter(function(p){ return p.getAttribute("aria-pressed") === "true"; });
+  lit.forEach(function(p){ set(p, false); });
+  var io = new IntersectionObserver(function(e){
+    if (!e[0].isIntersecting) return;
+    io.disconnect();
+    lit.forEach(function(p, i){ setTimeout(function(){ if (!p.used) set(p, true); }, 250 + i * 220); });
+  }, { threshold: .35 });
+  io.observe(box);
 })();
 </script>
 </body>
